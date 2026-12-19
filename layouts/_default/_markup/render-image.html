@@ -1,0 +1,22 @@
+{{- /* Images in posts: lazy-loaded, click to open full size, optional caption from the markdown title */ -}}
+{{- $dest := .Destination -}}
+{{- $src := $dest -}}
+{{- $w := 0 -}}
+{{- $h := 0 -}}
+{{- if not (urls.Parse $dest).Scheme -}}
+  {{- with .PageInner.Resources.Get $dest -}}
+    {{- $src = .RelPermalink -}}
+    {{- if and (eq .MediaType.MainType "image") (ne (path.Ext .Name) ".svg") -}}
+      {{- $w = .Width -}}
+      {{- $h = .Height -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $src = $dest | relURL -}}
+  {{- end -}}
+{{- end -}}
+<figure class="shot">
+  <a href="{{ $src }}" target="_blank" rel="noopener">
+    <img src="{{ $src }}" alt="{{ .PlainText }}" loading="lazy"{{ if $w }} width="{{ $w }}" height="{{ $h }}"{{ end }}>
+  </a>
+  {{- with .Title }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

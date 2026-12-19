@@ -1,0 +1,30 @@
+{{- /*
+  SSMS-style result grid. Paste the output of "Copy with Headers" (tab-separated)
+  between the tags. First line = column headers.
+  Params: caption="..."  sep="|" (optional, default is a TAB)
+*/ -}}
+{{- $caption := .Get "caption" | default (.Get 0) -}}
+{{- $sep := .Get "sep" | default "	" -}}
+{{- $lines := split (trim (replace .Inner "\r\n" "\n") "\n") "\n" -}}
+{{- $head := split (trim (index $lines 0) "\r") $sep -}}
+<figure class="resultgrid">
+  <div class="rg-tab"><span>Results</span>{{ with $caption }}<em>{{ . }}</em>{{ end }}</div>
+  <div class="rg-scroll" tabindex="0">
+    <table>
+      <thead>
+        <tr><th class="rn" scope="col"></th>{{ range $head }}<th scope="col">{{ trim . " " }}</th>{{ end }}</tr>
+      </thead>
+      <tbody>
+        {{- range $i, $line := after 1 $lines }}
+        {{- $cells := split (trim $line "\r") $sep }}
+        <tr><td class="rn">{{ add $i 1 }}</td>
+          {{- range $cells }}{{ $c := trim . " " -}}
+          <td{{ if findRE `^-?\d[\d,]*(\.\d+)?$` $c 1 }} class="num"{{ end }}>{{ if eq $c "NULL" }}<span class="null">NULL</span>{{ else }}{{ $c }}{{ end }}</td>
+          {{- end }}
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+  <figcaption>({{ sub (len $lines) 1 }} row{{ if ne (sub (len $lines) 1) 1 }}s{{ end }})</figcaption>
+</figure>

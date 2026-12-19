@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{ $key := site.Params.contact.web3forms_key }}
+{{ $email := site.Params.contact.email }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+</header>
+<div class="prose">{{ .Content }}</div>
+
+{{ if $key }}
+<form class="box stack" action="https://api.web3forms.com/submit" method="post" data-ajax data-success="Thanks - your message was sent. I will reply soon.">
+  <input type="hidden" name="access_key" value="{{ $key }}">
+  <input type="hidden" name="subject" value="New message from {{ site.Title }}">
+  <input type="hidden" name="from_name" value="{{ site.Title }} contact form">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+  <label for="c-name">Name</label>
+  <input id="c-name" name="name" type="text" required autocomplete="name">
+  <label for="c-email">Email</label>
+  <input id="c-email" name="email" type="email" required autocomplete="email">
+  <label for="c-msg">Message</label>
+  <textarea id="c-msg" name="message" rows="6" required></textarea>
+  <button class="btn" type="submit">Send message</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+{{ else if $email }}
+<p><a class="btn" href="mailto:{{ $email }}">Email {{ site.Params.author }}</a></p>
+{{ else if hugo.IsServer }}
+<p class="notice">Setup needed: set <code>params.contact.web3forms_key</code> (or <code>params.contact.email</code>) in hugo.toml. This notice only shows on your local preview.</p>
+{{ end }}
+{{ end }}

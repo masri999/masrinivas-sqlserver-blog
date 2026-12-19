@@ -1,0 +1,12 @@
+{{ define "main" }}
+<header class="page-head">
+  <h1>{{ .Title }}</h1>
+</header>
+<div id="search" data-index="{{ "index.json" | relURL }}">
+  <label class="sr" for="q">Search posts</label>
+  <input id="q" type="search" placeholder="Search e.g. deadlock, tempdb, index, backup" autocomplete="off">
+  <p class="muted status" role="status" aria-live="polite"></p>
+  <div class="results"></div>
+</div>
+<noscript><p>Search needs JavaScript. You can also browse <a href="{{ "tags/" | relURL }}">topics</a>.</p></noscript>
+{{ end }}

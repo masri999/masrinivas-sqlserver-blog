@@ -1,0 +1,17 @@
+{{ $user := site.Params.newsletter.buttondown_username }}
+<section class="box subscribe" aria-labelledby="sub-title">
+  <h2 id="sub-title">Get new posts by email</h2>
+  <p>One email when a new SQL Server article, lab or script is published. No spam, unsubscribe any time.</p>
+  {{ if $user }}
+  <form action="https://buttondown.com/api/emails/embed-subscribe/{{ $user }}" method="post" target="popupwindow" onsubmit="window.open('https://buttondown.com/{{ $user }}', 'popupwindow')" class="inline-form">
+    <label class="sr" for="sub-email">Email address</label>
+    <input type="email" name="email" id="sub-email" placeholder="you@company.com" required>
+    <input type="hidden" value="1" name="embed">
+    <button type="submit" class="btn">Subscribe</button>
+  </form>
+  {{ else if hugo.IsServer }}
+  <p class="notice">Setup needed: set <code>params.newsletter.buttondown_username</code> in hugo.toml. This notice only shows on your local preview.</p>
+  {{ else }}
+  <p><a class="btn" href="{{ "index.xml" | relURL }}">Follow via RSS</a></p>
+  {{ end }}
+</section>

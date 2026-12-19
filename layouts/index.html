@@ -1,0 +1,34 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="eyebrow">{{ site.Params.eyebrow }}</p>
+  <h1>{{ site.Params.hero_title }}</h1>
+  <p class="lead">{{ site.Params.description }}</p>
+  <p class="cta">
+    <a class="btn" href="{{ "posts/" | relURL }}">Read the latest</a>
+    <a class="btn btn-ghost" href="{{ "subscribe/" | relURL }}">Subscribe by email</a>
+  </p>
+</section>
+
+{{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+
+<section aria-labelledby="latest">
+  <h2 id="latest" class="section-title">Latest posts</h2>
+  {{ range first 6 (where site.RegularPages "Section" "posts") }}
+    {{ partial "card.html" . }}
+  {{ else }}
+    <p class="muted">No posts yet.</p>
+  {{ end }}
+  <p><a href="{{ "posts/" | relURL }}">All posts &rarr;</a></p>
+</section>
+
+{{ with site.Taxonomies.tags }}
+<section aria-labelledby="topics">
+  <h2 id="topics" class="section-title">Browse by topic</h2>
+  <ul class="tags big">
+    {{ range .ByCount }}<li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} <span>{{ .Count }}</span></a></li>{{ end }}
+  </ul>
+</section>
+{{ end }}
+
+{{ partial "subscribe.html" . }}
+{{ end }}

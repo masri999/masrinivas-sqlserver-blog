@@ -1,0 +1,30 @@
+{{ define "main" }}
+{{ $isPost := eq .Section "posts" }}
+<article class="post">
+  <header class="post-head">
+    {{ if $isPost }}<p class="meta">{{ .Date.Format "2 January 2006" }} &middot; {{ .ReadingTime }} min read{{ if gt .Lastmod.Unix .Date.Unix }} &middot; updated {{ .Lastmod.Format "2 Jan 2006" }}{{ end }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    {{ if $isPost }}{{ partial "tags.html" . }}{{ end }}
+  </header>
+
+  {{ if and $isPost (gt .WordCount 500) }}
+  <details class="toc" open>
+    <summary>On this page</summary>
+    {{ .TableOfContents }}
+  </details>
+  {{ end }}
+
+  <div class="prose">{{ .Content }}</div>
+</article>
+
+{{ if $isPost }}
+  {{ partial "subscribe.html" . }}
+  {{ partial "feedback.html" . }}
+  {{ partial "comments.html" . }}
+  <nav class="prevnext" aria-label="More posts">
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span>&larr; Older</span>{{ .Title }}</a>{{ end }}
+    {{ with .PrevInSection }}<a class="right" href="{{ .RelPermalink }}"><span>Newer &rarr;</span>{{ .Title }}</a>{{ end }}
+  </nav>
+{{ end }}
+{{ end }}

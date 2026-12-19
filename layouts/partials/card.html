@@ -1,0 +1,6 @@
+<article class="card">
+  <p class="meta">{{ .Date.Format "2 January 2006" }} &middot; {{ .ReadingTime }} min read</p>
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 200 }}{{ end }}</p>
+  {{ partial "tags.html" . }}
+</article>

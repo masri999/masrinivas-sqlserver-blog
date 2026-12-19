@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" role="img" aria-labelledby="t d">
+  <title id="t">Sample execution plan: index seek plus key lookup</title>
+  <desc id="d">A SELECT fed by a Nested Loops join, which combines a nonclustered Index Seek (12 percent) and a clustered Key Lookup (88 percent).</desc>
+  <style>
+    .n{fill:#f4f7fb;stroke:#8aa0bd;stroke-width:1.5}
+    .hot{fill:#fdecec;stroke:#d46a6a;stroke-width:1.5}
+    .l{font:600 13px Segoe UI,Arial,sans-serif;fill:#1b2330}
+    .s{font:12px Segoe UI,Arial,sans-serif;fill:#5d6b82}
+    .a{stroke:#6b7f9c;stroke-width:2;fill:none}
+    .c{font:italic 12px Segoe UI,Arial,sans-serif;fill:#5d6b82}
+  </style>
+  <rect width="760" height="270" fill="#ffffff"/>
+  <text x="20" y="28" class="l">Illustrative plan (read right to left)</text>
+
+  <rect class="n" x="30" y="105" width="130" height="62" rx="8"/>
+  <text x="95" y="132" text-anchor="middle" class="l">SELECT</text>
+  <text x="95" y="150" text-anchor="middle" class="s">Cost: 0%</text>
+
+  <rect class="n" x="230" y="105" width="150" height="62" rx="8"/>
+  <text x="305" y="132" text-anchor="middle" class="l">Nested Loops</text>
+  <text x="305" y="150" text-anchor="middle" class="s">Inner Join, Cost: 0%</text>
+
+  <rect class="n" x="470" y="52" width="260" height="62" rx="8"/>
+  <text x="600" y="79" text-anchor="middle" class="l">Index Seek (NonClustered)</text>
+  <text x="600" y="97" text-anchor="middle" class="s">Cost: 12%</text>
+
+  <rect class="hot" x="470" y="160" width="260" height="62" rx="8"/>
+  <text x="600" y="187" text-anchor="middle" class="l">Key Lookup (Clustered)</text>
+  <text x="600" y="205" text-anchor="middle" class="s">Cost: 88%  (executed once per row)</text>
+
+  <path class="a" d="M230 136 H160"/>
+  <path class="a" d="M470 83 H425 V125 H380"/>
+  <path class="a" d="M470 191 H425 V150 H380"/>
+  <text x="20" y="252" class="c">Sample image for this template. Replace it with your own SSMS screenshots.</text>
+</svg>

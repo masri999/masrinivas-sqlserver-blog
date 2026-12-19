@@ -1,0 +1,7 @@
+{{ $light := resources.Get "css/chroma-light.css" }}
+{{ $dark := resources.Get "css/chroma-dark.css" }}
+{{ $main := resources.Get "css/main.css" }}
+{{ $css := slice $light $dark $main | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
